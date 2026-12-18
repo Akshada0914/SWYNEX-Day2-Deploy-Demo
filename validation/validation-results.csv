@@ -1,0 +1,5 @@
+
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,HTTP 200 and 24 records displayed,HTTP 200 and 24 records displayed,PASS,screenshots/04-test-normal-input.png
+T02,Missing or empty input,HTTP 400 and missing file error,HTTP 400 and Input file is missing message,PASS,screenshots/05-test-missing-input.png
+T03,Constraint violation,HTTP 400 and negative value rejected,HTTP 400 and Negative values are not allowed message,PASS,screenshots/06-test-invalid-input.png

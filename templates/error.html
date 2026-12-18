@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWYNEX | Validation Error</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="brand">SWYNEX CLOUD</div>
+      <span class="status">Local Deployment</span>
+    </header>
+
+    <main>
+      <section class="info" style="border-left: 5px solid #ef4444">
+        <h1 style="color: #ef4444">Input Validation Failed</h1>
+
+        <p>{{ error }}</p>
+
+        <br />
+
+        <p>Please correct the input dataset and try again.</p>
+
+        <br />
+
+        <a href="/" style="color: #38bdf8"> Retry Dashboard </a>
+      </section>
+    </main>
+
+    <footer>SWYNEX Cloud Computing Internship | Day 02 - Deploy Demo</footer>
+  </body>
+</html>

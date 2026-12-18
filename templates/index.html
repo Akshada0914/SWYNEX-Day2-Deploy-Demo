@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWYNEX | Cloud Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="brand">SWYNEX CLOUD</div>
+      <span class="status">● Local Deployment</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="subtitle">CLOUD COMPUTING INTERNSHIP | DAY 02</p>
+        <h1>Cloud Resource Monitoring Dashboard</h1>
+        <p>
+          Monitor synthetic cloud resource usage across local and preview
+          environments.
+        </p>
+      </section>
+
+      <section class="cards">
+        <div class="card">
+          <h3>Total Records</h3>
+          <h2>{{ total_records }}</h2>
+          <p>Cloud resource entries</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Requests</h3>
+          <h2>{{ "{:,}".format(total_requests) }}</h2>
+          <p>Combined request volume</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Storage</h3>
+          <h2>{{ total_storage }} GB</h2>
+          <p>Combined storage usage</p>
+        </div>
+      </section>
+
+      <section class="table-container">
+        <h2>Cloud Resource Details</h2>
+        <p>Source: Synthetic practice dataset</p>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Sr. No.</th>
+                <th>Component</th>
+                <th>Environment</th>
+                <th>Requests</th>
+                <th>Storage (GB)</th>
+                <th>Unit Cost</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for record in records %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ record.component | capitalize }}</td>
+                <td>
+                  <span class="tag {{ record.environment }}">
+                    {{ record.environment }}
+                  </span>
+                </td>
+                <td>{{ record.requests }}</td>
+                <td>{{ record.storage_gb }}</td>
+                <td>{{ record.unit_cost }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="info">
+        <h3>Deployment Information</h3>
+        <p>Platform: Local sandbox</p>
+        <p>Backend: Python Flask</p>
+        <p>Data source: CSV practice dataset</p>
+        <p>Server: 127.0.0.1:5000</p>
+        <p>Data classification: Synthetic</p>
+      </section>
+    </main>
+
+    <footer>SWYNEX Cloud Computing Internship | Day 02 - Deploy Demo</footer>
+  </body>
+</html>
